@@ -1,0 +1,1006 @@
+/* Custom styles for Audio Scheduler */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Top thin dark bar */
+.top-bar {
+    background: #111827;
+}
+
+/* Ensure top-bar can position centered header */
+.top-bar {
+    position: relative;
+}
+
+.top-bar .header-title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.top-bar .device-label {
+    z-index: 10;
+}
+
+.live-play-dot {
+    border: none;
+    cursor: pointer;
+}
+
+.live-play-dot:focus {
+    outline: 2px solid rgba(239, 68, 68, 0.5);
+    outline-offset: 2px;
+}
+
+/* Centered pill navigation */
+.nav-pill {
+    border-radius: 6px;
+}
+
+.nav-item {
+    transition: all 0.18s ease;
+    margin: 0 2px;
+}
+
+.nav-item:hover {
+    transform: translateY(-2px);
+}
+
+/* Active nav item styling */
+.nav-item {
+    cursor: pointer;
+}
+
+.nav-item.active {
+    background-color: #7c3aed;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(124,58,237,0.12);
+}
+
+.tab-btn.active {
+    background-color: #7c3aed;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(124,58,237,0.12);
+}
+
+.tab-btn {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.tab-btn.active {
+    color: #fff !important;
+}
+
+.tab-content {
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.track-toolbar-actions .track-type-filter {
+    border-radius: 9999px;
+    background: #111827;
+    padding-right: 2.5rem;
+    font-size: 0.875rem;
+    height: 34px;
+}
+
+.track-toolbar-actions .track-toolbar-btn {
+    height: 34px;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 0.5rem;
+}
+
+.track-item {
+    display: grid;
+    grid-template-columns: 16px minmax(200px, 1.5fr) minmax(240px, 1.2fr) 160px;
+    align-items: start;
+    gap: 0.75rem 1.1rem;
+    padding: 0.7rem 1rem 0.85rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.track-item:hover {
+    background-color: #f9fafb;
+    box-shadow: 0 2px 10px rgba(16, 24, 40, 0.08);
+    border-color: #d1d5db;
+}
+
+.track-item input[type="checkbox"] {
+    cursor: pointer;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+.track-main {
+    min-width: 0;
+}
+
+.track-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.track-meta {
+    font-size: 0.7rem;
+    color: #6b7280;
+    line-height: 1.15;
+}
+
+.track-meta-strong {
+    font-weight: 700;
+    color: #374151;
+}
+
+.track-dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.track-date label {
+    display: block;
+    font-size: 0.65rem;
+    color: #6b7280;
+    margin-bottom: 0.2rem;
+    font-weight: 700;
+}
+
+.track-date input[type="date"] {
+    width: 100%;
+    height: 26px;
+    background: #2a2a2a;
+    color: #f9fafb;
+    border-radius: 0.35rem;
+    border: 1px solid #2a2a2a;
+    padding: 0 0.4rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+}
+
+.track-date input[type="date"]:disabled {
+    background: #bdbdbd;
+    border-color: #bdbdbd;
+    color: #f3f4f6;
+    cursor: not-allowed;
+}
+
+.track-end-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+    font-size: 0.6rem;
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.track-end-toggle input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+    cursor: pointer;
+}
+
+.track-date input[type="date"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+.track-status {
+    justify-self: end;
+    font-size: 0.65rem;
+    font-weight: 700;
+    margin-top: 0.65rem;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.track-status.scheduled {
+    color: #16a34a;
+}
+
+.track-status.unscheduled {
+    color: #dc2626;
+}
+
+.track-actions {
+    display: none;
+}
+
+.track-item + .track-item {
+    margin-top: 0.65rem;
+}
+
+@media (max-width: 1024px) {
+    .track-item {
+        grid-template-columns: 16px 1fr;
+        grid-template-rows: auto auto auto auto;
+    }
+
+    .track-dates {
+        grid-column: 2 / -1;
+    }
+
+    .track-status {
+        grid-column: 2 / -1;
+        justify-self: start;
+    }
+
+    .track-actions {
+        grid-column: 2 / -1;
+        justify-content: flex-start;
+    }
+}
+
+.device-card {
+    border: 2px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.device-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-color: #d1d5db;
+}
+
+.device-card .device-info h3 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.device-card .device-info p {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 0.25rem;
+}
+
+.device-card .device-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.device-status {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #9ca3af;
+    box-shadow: 0 0 0 2px rgba(156, 163, 175, 0.25);
+    display: inline-block;
+}
+
+.device-status.online {
+    background: #22c55e;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+}
+
+.device-card button {
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.device-card .edit-btn {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.device-card .edit-btn:hover {
+    background-color: #2563eb;
+}
+
+.device-card .delete-btn {
+    background-color: #ef4444;
+    color: white;
+}
+
+.device-card .delete-btn:hover {
+    background-color: #dc2626;
+}
+
+.group-card {
+    border: 2px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+.group-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-color: #d1d5db;
+}
+
+.group-card h4 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.group-card p {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.group-card .device-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.group-card .device-actions button {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+}
+
+.group-card .device-actions .edit-btn {
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+
+.group-card .device-actions .edit-btn:hover {
+    background-color: #2563eb;
+}
+
+.group-card .device-actions .delete-btn {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.group-card .device-actions .delete-btn:hover {
+    background-color: #dc2626;
+}
+
+.schedule-week-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.schedule-nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.schedule-nav-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #7c3aed;
+    color: #ffffff;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(124, 58, 237, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-nav-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(124, 58, 237, 0.3);
+}
+
+.schedule-week {
+    border: 2px solid #e5e7eb;
+    border-radius: 0.75rem;
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+.schedule-week-header {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #6b7280;
+    text-transform: uppercase;
+}
+
+.schedule-week-header > div {
+    padding: 0.65rem 0.75rem;
+    text-align: center;
+}
+
+.schedule-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0;
+}
+
+.schedule-cell {
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0.85rem 0.75rem 1rem;
+    background-color: #ffffff;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-cell:nth-child(7n) {
+    border-right: none;
+}
+
+.schedule-cell:hover {
+    background-color: #f8fafc;
+    box-shadow: inset 0 0 0 1px #c4b5fd;
+}
+
+.schedule-cell.is-selected {
+    background: #f3e8ff;
+    box-shadow: inset 0 0 0 2px #a855f7;
+}
+
+.schedule-day {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 700;
+    color: #111827;
+}
+
+.schedule-day span {
+    font-size: 0.85rem;
+}
+
+.schedule-day small {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.schedule-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.schedule-pill.songs {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.schedule-pill.ads {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.schedule-pill.jingles {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.schedule-cell.empty {
+    background: #f8fafc;
+    cursor: default;
+    box-shadow: none;
+}
+
+.schedule-cell.empty:hover {
+    background: #f8fafc;
+    box-shadow: none;
+}
+
+.schedule-lists {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.schedule-list-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.6rem;
+    background: #ffffff;
+    padding: 1rem;
+}
+
+.schedule-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.75rem;
+}
+
+.schedule-list-header h3 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #111827;
+}
+
+.schedule-list-count {
+    font-size: 0.7rem;
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.schedule-list-body {
+    display: grid;
+    gap: 0.6rem;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.schedule-timeline {
+    gap: 0.5rem;
+}
+
+.schedule-timeline-item {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 0.6rem;
+    align-items: start;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.45rem;
+    padding: 0.45rem 0.6rem;
+    background: #ffffff;
+}
+
+.schedule-timeline-time {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #111827;
+}
+
+.schedule-timeline-info .schedule-track-name {
+    font-size: 0.74rem;
+}
+
+.schedule-timeline-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.2rem;
+    text-align: right;
+    font-size: 0.6rem;
+    color: #6b7280;
+}
+
+.schedule-timeline-duration {
+    font-weight: 800;
+    font-size: 0.68rem;
+    color: #111827;
+}
+
+.schedule-timeline-playlist {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.55rem;
+    color: #6b7280;
+}
+
+.schedule-song-item {
+    border-radius: 0.35rem;
+    padding: 0.4rem 0.6rem;
+    box-shadow: inset 0 0 0 1px #f1f5f9;
+}
+
+.schedule-song-item .schedule-track-type {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.schedule-track-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.45rem;
+    padding: 0.5rem 0.65rem;
+    background: #fafafa;
+}
+
+.schedule-track-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.schedule-track-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.66rem;
+    color: #6b7280;
+}
+
+.schedule-track-type {
+    background: #e5e7eb;
+    color: #4b5563;
+    font-size: 0.6rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.schedule-empty {
+    font-size: 0.72rem;
+    color: #6b7280;
+}
+
+@media (max-width: 900px) {
+    .schedule-lists {
+        grid-template-columns: 1fr;
+    }
+}
+
+.playlist-item {
+    border: 2px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    background-color: #ffffff;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+.playlist-item:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-color: #d1d5db;
+}
+
+.playlist-item h4 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.playlist-item p {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 0.25rem;
+}
+
+.playlist-create-btn {
+    font-size: 0.8rem;
+    border-radius: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.2);
+}
+
+.playlist-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    background: #fafafa;
+    padding: 1rem 1.25rem 1.25rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+.playlist-card + .playlist-card {
+    margin-top: 1rem;
+}
+
+.playlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.playlist-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: 0.2px;
+}
+
+.playlist-meta {
+    margin-top: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    font-size: 0.72rem;
+    color: #6b7280;
+}
+
+.playlist-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.playlist-assigned {
+    font-size: 0.7rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+.playlist-badges {
+    display: inline-flex;
+    gap: 0.35rem;
+}
+
+.playlist-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #e5e7eb;
+    font-size: 0.65rem;
+    color: #4b5563;
+}
+
+.playlist-actions {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.playlist-actions button {
+    width: 28px;
+    height: 28px;
+    border-radius: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+}
+
+.playlist-actions .edit-btn {
+    color: #111827;
+}
+
+.playlist-actions .delete-btn {
+    color: #ef4444;
+}
+
+.playlist-actions button:hover {
+    box-shadow: 0 3px 8px rgba(16, 24, 40, 0.12);
+    transform: translateY(-1px);
+}
+
+.playlist-track-list {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.playlist-track-item {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.35rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.72rem;
+    color: #111827;
+}
+
+.playlist-modal-card {
+    border: 1px solid #e5e7eb;
+    background: #fafafa;
+}
+
+.playlist-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.6rem;
+    background: #ffffff;
+    margin-bottom: 1.25rem;
+}
+
+.playlist-field label {
+    font-size: 0.75rem;
+}
+
+.playlist-group-section {
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.6rem;
+    background: #ffffff;
+}
+
+.playlist-group-list {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    background: #f9fafb;
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.playlist-group-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #eef2f7;
+    font-size: 0.8rem;
+}
+
+.playlist-group-item:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+    .playlist-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.modal-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="file"],
+select {
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus {
+    outline: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Utility classes */
+.fade-in {
+    animation: fadeIn 0.3s ease;
+}
+
+.slide-down {
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Notification styles */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+.notification.success {
+    background-color: #10B981;
+}
+
+.notification.error {
+    background-color: #EF4444;
+}
+
+.notification.warning {
+    background-color: #F59E0B;
+}
+
+.notification.info {
+    background-color: #3B82F6;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+.schedule-modal {
+    grid-column: 1 / -1;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.schedule-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+}
+
+.schedule-modal-header h3 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #111827;
+}
+
+.schedule-modal-subtitle {
+    font-size: 0.65rem;
+    color: #6b7280;
+}

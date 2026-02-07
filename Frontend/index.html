@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Scheduler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen">
+        <!-- Top thin bar -->
+        <div class="top-bar text-sm text-white bg-gray-900">
+            <div class="container mx-auto px-8 py-2 flex justify-between items-center">
+                <div class="header-title text-white font-semibold">Audio Scheduler</div>
+                <div class="device-label text-gray-300">Device: -</div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="bg-white">
+            <div class="container mx-auto px-8 py-8">
+                <h1 class="text-4xl font-bold text-center text-gray-800">Audio Scheduler</h1>
+                <!-- Centered pill navigation -->
+                <div class="flex justify-center mt-6">
+                    <div class="nav-pill inline-flex items-center rounded-md bg-gray-100 p-1 shadow-sm">
+                        <button class="tab-btn nav-item px-6 py-3 font-semibold text-gray-700" data-tab="upload">Upload</button>
+                        <button class="tab-btn nav-item px-6 py-3 font-semibold text-gray-700" data-tab="tracks">Tracks</button>
+                        <button class="tab-btn nav-item px-6 py-3 font-semibold text-gray-700" data-tab="playlists">Playlists</button>
+                        <button class="tab-btn nav-item px-6 py-3 font-semibold text-gray-700" data-tab="devices">Devices</button>
+                        <button class="tab-btn nav-item px-6 py-3 font-semibold text-gray-700" data-tab="schedule">Schedule</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="container mx-auto px-8 py-8">
+
+            <!-- Upload Tab -->
+            <div id="upload" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow-lg p-8 max-w-2xl mx-auto">
+                    <h2 class="text-2xl font-bold mb-8">Upload Tracks</h2>
+                    
+                    <div class="mb-8">
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">Track Type</label>
+                        <div class="relative">
+                            <select id="trackType" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg bg-gray-700 text-white font-medium focus:ring-2 focus:ring-purple-500 focus:border-purple-500 appearance-none">
+                                <option value="song">Songs</option>
+                                <option value="jingles">Jingles</option>
+                                <option value="announcements">Announcements</option>
+                                <option value="advertisements">Advertisements</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-white">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <button id="chooseFilesBtn" class="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition duration-200 text-lg">
+                            Choose Audio Files
+                        </button>
+                        <input type="file" id="audioFiles" multiple accept="audio/*,.mp3,.wav,.ogg" style="display: none;">
+                        <p class="text-sm text-gray-600 mt-3 text-center">Supported formats: MP3, WAV, OGG</p>
+                        <div id="filesList" class="mt-6 space-y-3"></div>
+                    </div>
+
+                    <button id="uploadBtn" class="w-full px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition duration-200 text-lg">
+                        Upload
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tracks Tab -->
+            <div id="tracks" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="flex justify-between items-center mb-8 track-toolbar">
+                        <h2 class="text-2xl font-bold">Track Library</h2>
+                        <div class="flex gap-3 track-toolbar-actions">
+                            <div class="relative">
+                                <select id="trackTypeFilter" class="px-4 py-2 bg-gray-800 text-white rounded-lg font-medium focus:ring-2 focus:ring-purple-500 appearance-none track-type-filter">
+                                    <option>All Types</option>
+                                    <option>Songs</option>
+                                    <option>Jingles</option>
+                                    <option>Announcements</option>
+                                    <option>Advertisements</option>
+                                </select>
+                            </div>
+                            <button id="selectAllTracksBtn" class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition track-toolbar-btn">Select All</button>
+                            <button id="unselectAllTracksBtn" class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition track-toolbar-btn">Unselect All</button>
+                            <button class="px-5 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-medium transition track-toolbar-btn" onclick="openAddToPlaylistModal()">Add to Playlist</button>
+                            <button id="deleteSelectedTracksBtn" class="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium transition track-toolbar-btn">Delete</button>
+                        </div>
+                    </div>
+
+                    <div id="tracksList" class="space-y-4">
+                        <!-- Tracks will be added here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playlists Tab -->
+            <div id="playlists" class="tab-content hidden">
+                <div class="mb-6 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold">Playlists</h2>
+                    <button id="createPlaylistBtn" class="px-5 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-bold transition playlist-create-btn">
+                        Create Playlist
+                    </button>
+                </div>
+                
+                <!-- Playlists Grid -->
+                <div id="playlistsList" class="space-y-4">
+                    <!-- Playlists will be added here -->
+                </div>
+
+                <!-- Create/Edit Playlist Modal -->
+                <div id="playlistModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-lg shadow-lg p-8 max-w-3xl w-full mx-4 playlist-modal-card">
+                        <h3 class="text-2xl font-bold mb-2" id="playlistModalTitle">Create New Playlist</h3>
+                        <p class="text-xs text-gray-500 mb-6">Create a playlist and assign it to groups for scheduling.</p>
+                        
+                        <div class="playlist-form-grid">
+                            <div class="playlist-field">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Playlist Name</label>
+                                <input type="text" id="playlistName" placeholder="GENERAL" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                            </div>
+
+                            <div class="playlist-field">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Playlist Type</label>
+                                <select id="playlistType" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                                    <option value="general">General</option>
+                                    <option value="once_per_x">Once per X</option>
+                                    <option value="once_per_hour">Once per Hour</option>
+                                </select>
+                            </div>
+
+                            <div id="playlistMinuteField" class="playlist-field">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Minute of Hour (0-59)</label>
+                                <input type="number" id="playlistMinuteOfHour" min="0" max="59" step="1" value="0" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                            </div>
+
+                            <div id="playlistOncePerXField" class="playlist-field">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Song Between Plays</label>
+                                <input type="number" id="playlistOncePerXValue" min="1" step="1" value="1" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                            </div>
+
+                            <div class="playlist-field">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Playback Order</label>
+                                <select id="playbackOrder" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                                    <option value="sequential">Sequential</option>
+                                    <option value="random">Random</option>
+                                    <option value="repeat">Repeat</option>
+                                </select>
+                            </div>
+
+                            <div class="playlist-field">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+                                <input type="text" id="playlistDescription" placeholder="Daily rotation, Random" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                            </div>
+                        </div>
+
+                        <div class="playlist-group-section">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Assign to Groups</label>
+                            <div id="playlistGroupsList" class="playlist-group-list">
+                                <p class="text-xs text-gray-500">No groups available. Create a group first.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 mt-6">
+                            <button id="savePlaylistBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-bold transition">
+                                Save
+                            </button>
+                            <button id="cancelPlaylistBtn" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 font-bold transition">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Devices Tab -->
+            <div id="devices" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-2xl font-bold">Device Management</h2>
+                        <button id="addDeviceBtn" class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-bold transition flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            Add Device
+                        </button>
+                    </div>
+
+                    <div id="devicesList" class="space-y-4">
+                        <!-- Devices will be added here -->
+                    </div>
+                </div>
+
+                <!-- Group Management -->
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-2xl font-bold">Group Management</h2>
+                        <button id="createGroupBtn" class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-bold transition flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            Create Group
+                        </button>
+                    </div>
+
+                    <div id="groupsListContainer" class="space-y-4">
+                        <p class="text-gray-500">No groups created yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Tab -->
+            <div id="schedule" class="tab-content">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-2xl font-bold">Group Schedule</h2>
+                        <div class="flex items-center gap-3">
+                            <label class="text-sm font-semibold text-gray-700">Group:</label>
+                            <select id="scheduleGroupSelect" class="px-4 py-2 border-2 border-gray-300 rounded-lg bg-gray-700 text-white font-medium focus:ring-2 focus:ring-purple-500">
+                                <option value="G1">G1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold mb-4">Live Status (IST - Today)</h3>
+                        <div class="flex items-center gap-6 bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+                            <button id="livePlayDot" class="w-4 h-4 bg-red-500 rounded-full flex-shrink-0 animate-pulse live-play-dot" title="Play scheduled track"></button>
+                            <span id="liveTime" class="text-3xl font-mono font-bold text-gray-800">23:51:89</span>
+                            <div class="ml-auto text-right">
+                                <p id="liveTrackTitle" class="font-bold text-gray-800 text-lg"></p>
+                                <p id="liveTrackSource" class="text-sm text-gray-600"></p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4 text-center">Schedule is automatically generated. Click a day with context to redo 24-hour timeline Erase</p>
+                    </div>
+
+                    <div class="schedule-week-toolbar">
+                        <h3 id="scheduleDate" class="text-lg font-bold text-gray-800"></h3>
+                        <div class="schedule-nav">
+                            <button id="prevDay" class="schedule-nav-btn" aria-label="Previous week">&lt;</button>
+                            <button id="nextDay" class="schedule-nav-btn" aria-label="Next week">&gt;</button>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Grid -->
+                    <div class="schedule-week">
+                        <div class="schedule-week-header">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+                        <div id="scheduleGrid" class="schedule-week-grid">
+                            <!-- Schedule cells will be generated here -->
+                        </div>
+                    </div>
+
+                    <!-- Schedule Timeline -->
+                    <div class="schedule-lists">
+                        <div class="schedule-list-card schedule-modal">
+                            <div class="schedule-modal-header">
+                                <div>
+                                    <h3 id="timelineTitle">Selected Day</h3>
+                                    <p class="schedule-modal-subtitle">Track order for the day</p>
+                                </div>
+                                <span id="timelineTracksCount" class="schedule-list-count">0 items</span>
+                            </div>
+                            <div id="timelineTracksList" class="schedule-list-body schedule-timeline">
+                                <p class="schedule-empty">No timeline items for this date.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Device Modal -->
+    <div id="addDeviceModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 w-96 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="deviceModalTitle" class="text-2xl font-bold">Add New Device</h3>
+                <button id="closeDeviceModal" class="text-gray-400 hover:text-gray-600 text-2xl">
+                    ✕
+                </button>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Device Name</label>
+                <input type="text" id="deviceName" placeholder="D1" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Unique ID (SN or MAC Address)</label>
+                <input type="text" id="deviceId" placeholder="B070" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+            </div>
+
+            <div class="flex gap-4">
+                <button id="closeDeviceModalBtn" class="flex-1 px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 font-bold transition">
+                    Cancel
+                </button>
+                <button id="saveDeviceBtn" class="flex-1 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-bold transition">
+                    Save Device
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to Playlist Modal -->
+    <div id="addToPlaylistModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-96">
+            <div class="flex justify-between items-center p-6 border-b">
+                <h2 class="text-xl font-bold">Add Tracks to Playlist</h2>
+                <button class="text-gray-400 hover:text-gray-600 text-2xl" onclick="closeAddToPlaylistModal()">&times;</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Select Playlist</label>
+                    <select id="playlistSelectDropdown" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg font-medium focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                        <option value="">-- Choose a playlist --</option>
+                    </select>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="saveTrackToPlaylist()" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-bold transition">
+                        Add Selected Tracks
+                    </button>
+                    <button onclick="closeAddToPlaylistModal()" class="flex-1 px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 font-bold transition">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Track Modal -->
+    <div id="editTrackModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 w-96 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Edit Track</h3>
+                <button id="closeEditTrackModal" class="text-gray-400 hover:text-gray-600 text-2xl">
+                    ✕
+                </button>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Track Name</label>
+                <input type="text" id="editTrackName" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Track Type</label>
+                <select id="editTrackType" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                    <option value="Songs">Songs</option>
+                    <option value="Jingles">Jingles</option>
+                    <option value="Announcements">Announcements</option>
+                    <option value="Advertisements">Advertisements</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Start Date</label>
+                <input type="date" id="editTrackStartDate" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">End Date</label>
+                <input type="date" id="editTrackEndDate" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+            </div>
+
+            <div class="flex gap-4">
+                <button id="closeEditTrackModalBtn" class="flex-1 px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 font-bold transition">
+                    Cancel
+                </button>
+                <button id="saveEditTrackBtn" class="flex-1 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-bold transition">
+                    Save Track
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div id="createGroupModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 w-96 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="groupModalTitle" class="text-2xl font-bold">Create New Group</h3>
+                <button id="closeGroupModal" class="text-gray-400 hover:text-gray-600 text-2xl">
+                    ✕
+                </button>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Group Name</label>
+                <input type="text" id="groupName" placeholder="Group 1" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Select Devices</label>
+                <div id="groupDevicesList" class="border-2 border-gray-300 rounded-lg p-3 max-h-64 overflow-y-auto bg-white">
+                    <!-- Devices will be added here -->
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <button id="closeGroupModalBtn" class="flex-1 px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 font-bold transition">
+                    Cancel
+                </button>
+                <button id="saveGroupBtn" class="flex-1 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-bold transition">
+                    Create Group
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api-service.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
